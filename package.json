@@ -1,7 +1,7 @@
 {
   "name": "cloudops-desk",
   "version": "1.0.0",
-  "description": "Cloud incident tracking dashboard",
+  "description": "MERN incident management dashboard for cloud operations teams",
   "main": "index.js",
   "scripts": {
     "test": "node --test server/src/*.test.js",

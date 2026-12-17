@@ -1,6 +1,6 @@
 # CloudOps Desk
 
-A small incident tracking dashboard for cloud operations teams. Report incidents, track their priority and status, and review the current workload.
+CloudOps Desk is a MERN incident management dashboard for cloud operations teams. It lets users report, prioritize, update and resolve service incidents, with a dashboard overview and status and priority filters backed by MongoDB.
 
 ## Features
 
@@ -63,19 +63,23 @@ For a real MongoDB lifecycle test, set `MONGODB_TEST_URI` to a test server URI a
 
 ## AI development experience
 
-Code0 was used for three reviews. The individual records are in [docs/code0-reviews](docs/code0-reviews/).
+Code0 supported three read-only reviews covering incident validation, frontend API errors and test coverage. The findings were checked against the source and tests before changes were made.
 
-| Task | How it helped | Independent verification and outcome |
-| --- | --- | --- |
-| [Incident validation](docs/code0-reviews/001-incident-validation.md) | Flagged generic error messages and missing route tests. | Checked the schema and routes, added field messages and invalid-request tests. |
-| [Client API errors](docs/code0-reviews/002-client-api-errors.md) | Flagged non-JSON responses and network failures. | Checked fetch body consumption, implemented a single-read parser and tested four cases. |
-| [Test coverage](docs/code0-reviews/003-test-coverage.md) | Suggested testing the field whitelist. | Added a live MongoDB check for ignored fields and missing updates. |
-
-The reviews were checked against the source before changes were made.
+See [CODE0.md](CODE0.md) for the tasks, feedback, independent verification and outcomes. The [detailed review records](docs/code0-reviews/) are also available.
 
 ## Limitations
 
 The application has no authentication or role-based access. It is intended for local demonstration. Status changes are unrestricted among the supported values.
+
+## Future plan
+
+- Add authentication and role-based access for responders and administrators.
+- Add server-side pagination, search and filtering for larger incident histories.
+- Introduce an incident activity log with timestamps and ownership.
+- Expand automated browser tests for create, edit, filter and delete workflows.
+- Configure a production deployment with environment-based secrets, monitoring and backups.
+
+These are planned improvements. The current version is intended for local demonstration.
 
 ## Implementation notes
 
